@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container narrow">
+    <p class="eyebrow">Документы</p>
+    <h1 class="page-title">{{ heading }}</h1>
+    <p class="page-meta">Редакция от {{ updated }}</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container narrow legal">
+    {% for section in sections %}
+    <section class="legal-section">
+      <h2>{{ section.title }}</h2>
+      {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    </section>
+    {% endfor %}
+    <a class="back-link" href="/">← На главную</a>
+  </div>
+</section>
+{% endblock %}

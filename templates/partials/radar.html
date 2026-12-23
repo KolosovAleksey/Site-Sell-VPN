@@ -1,0 +1,78 @@
+<div class="radar" aria-hidden="true">
+  <svg class="radar-svg" viewBox="0 0 560 560" fill="none">
+    <defs>
+      <linearGradient id="radar-beam" gradientUnits="userSpaceOnUse" x1="280" y1="10" x2="471" y2="89">
+        <stop offset="0" stop-color="#c8ff4d" stop-opacity="0"/>
+        <stop offset="1" stop-color="#c8ff4d" stop-opacity="0.5"/>
+      </linearGradient>
+      <radialGradient id="radar-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#c8ff4d" stop-opacity="0.32"/>
+        <stop offset="1" stop-color="#c8ff4d" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="280" cy="280" r="270" class="radar-ring"/>
+    <circle cx="280" cy="280" r="270" class="radar-ticks"/>
+    <circle cx="280" cy="280" r="205" class="radar-ring"/>
+    <circle cx="280" cy="280" r="140" class="radar-ring"/>
+    <circle cx="280" cy="280" r="75" class="radar-ring"/>
+    <line x1="10" y1="280" x2="550" y2="280" class="radar-axis"/>
+    <line x1="280" y1="10" x2="280" y2="550" class="radar-axis"/>
+    <circle cx="280" cy="280" r="130" fill="url(#radar-glow)"/>
+    <g class="radar-sweep">
+      <path d="M280 280 L280 10 A270 270 0 0 1 470.9 89.1 Z" fill="url(#radar-beam)"/>
+      <line x1="280" y1="280" x2="470.9" y2="89.1" class="radar-beam-line"/>
+    </g>
+    <g class="radar-node radar-node--bad" style="--a: 38" transform="translate(428 91)">
+      <circle class="radar-node__ping" r="8"/>
+      <circle class="radar-node__core" r="4.5"/>
+      <text class="radar-label" y="24">YouTube</text>
+    </g>
+    <g class="radar-node radar-node--bad" style="--a: 120" transform="translate(445 375)">
+      <circle class="radar-node__ping" r="8"/>
+      <circle class="radar-node__core" r="4.5"/>
+      <text class="radar-label" y="24">Discord</text>
+    </g>
+    <g class="radar-node radar-node--bad" style="--a: 310" transform="translate(104 132)">
+      <circle class="radar-node__ping" r="8"/>
+      <circle class="radar-node__core" r="4.5"/>
+      <text class="radar-label" y="24">X</text>
+    </g>
+    <g class="radar-node radar-node--ok" style="--a: 200" transform="translate(207 482)">
+      <circle class="radar-node__ping" r="8"/>
+      <circle class="radar-node__core" r="4.5"/>
+      <text class="radar-label" y="24">Telegram</text>
+    </g>
+    <g class="radar-node radar-node--ok" style="--a: 265" transform="translate(121 294)">
+      <circle class="radar-node__ping" r="8"/>
+      <circle class="radar-node__core" r="4.5"/>
+      <text class="radar-label" y="24">Яндекс</text>
+    </g>
+    <g class="radar-node radar-node--ok" style="--a: 75" transform="translate(396 249)">
+      <circle class="radar-node__ping" r="8"/>
+      <circle class="radar-node__core" r="4.5"/>
+      <text class="radar-label" y="24">VK</text>
+    </g>
+    <g class="radar-node radar-node--ok" style="--a: 160" transform="translate(318 383)">
+      <circle class="radar-node__ping" r="8"/>
+      <circle class="radar-node__core" r="4.5"/>
+      <text class="radar-label" y="24">Госуслуги</text>
+    </g>
+    <g class="radar-core">
+      <circle cx="280" cy="280" r="30"/>
+      <circle class="radar-core__ring" cx="280" cy="280" r="12"/>
+      <path d="M288 272 297 263" stroke="#0b0d06" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <div class="radar-card radar-card--a">
+    <div class="radar-card__head"><span class="dot dot--bad"></span>YouTube</div>
+    <div class="radar-card__body">заблокирован<br><b>через шлюз ЛУЧ — 92 мс</b></div>
+  </div>
+  <div class="radar-card radar-card--b">
+    <div class="radar-card__head"><span class="dot dot--ok"></span>Белый список</div>
+    <div class="radar-card__body">{{ whitelist_count }} доменов<br><b>обновлено {{ whitelist_updated }}</b></div>
+  </div>
+  <div class="radar-card radar-card--c">
+    <div class="radar-card__head"><span class="dot dot--ok"></span>Telegram</div>
+    <div class="radar-card__body">доступен<br><b>напрямую — 41 мс</b></div>
+  </div>
+</div>

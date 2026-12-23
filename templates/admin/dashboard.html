@@ -1,0 +1,96 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="admin-head">
+  <h1>Сводка</h1>
+  <span class="admin-muted">Данные на текущий момент</span>
+</div>
+
+<div class="stat-grid">
+  <div class="card stat">
+    <span class="stat__label">Заказы</span>
+    <span class="stat__value">{{ stats.total_orders }}</span>
+  </div>
+  <div class="card stat">
+    <span class="stat__label">Активные</span>
+    <span class="stat__value">{{ stats.active_orders }}</span>
+  </div>
+  <div class="card stat">
+    <span class="stat__label">Выручка</span>
+    <span class="stat__value">{{ stats.revenue_rub|money }}</span>
+  </div>
+  <div class="card stat">
+    <span class="stat__label">Конверсия</span>
+    <span class="stat__value">{{ stats.conversion }}%</span>
+  </div>
+</div>
+
+<div class="admin-grid">
+  <section class="card">
+    <h2 class="admin-title">Продажи по тарифам</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Тариф</th><th>Заказов</th><th>Выручка</th></tr>
+        </thead>
+        <tbody>
+          {% for row in stats.by_tariff %}
+          <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.orders }}</td>
+            <td>{{ row.revenue_rub|money }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="admin-title">Белый список</h2>
+    <dl class="summary-rows">
+      <div>
+        <dt>Доменов</dt>
+        <dd>{{ whitelist.count }}</dd>
+      </div>
+      <div>
+        <dt>Обновлён</dt>
+        <dd>{% if let Some(updated) = whitelist.updated_at %}{{ updated|datetime }}{% else %}нет данных{% endif %}</dd>
+      </div>
+      <div>
+        <dt>Ожидают оплаты</dt>
+        <dd>{{ stats.pending_orders }}</dd>
+      </div>
+      <div>
+        <dt>Отменены</dt>
+        <dd>{{ stats.cancelled_orders }}</dd>
+      </div>
+    </dl>
+    <a class="btn btn-ghost btn-sm admin-card-action" href="/admin/whitelist">Управлять списком</a>
+  </section>
+</div>
+
+<section class="card">
+  <h2 class="admin-title">Последние заказы</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Ключ</th><th>Клиент</th><th>Тариф</th><th>Сумма</th><th>Статус</th><th>Создан</th></tr>
+      </thead>
+      <tbody>
+        {% for order in recent %}
+        <tr>
+          <td><code>{{ order.key }}</code></td>
+          <td>{{ order.customer_name }}<small>{{ order.email }}</small></td>
+          <td>{{ order.tariff_name }}</td>
+          <td>{{ order.total_rub|money }}</td>
+          <td><span class="status status--{{ order.status.as_str() }}">{{ order.status.label() }}</span></td>
+          <td>{{ order.created_at|datetime }}</td>
+        </tr>
+        {% else %}
+        <tr><td class="table-empty" colspan="6">Заказов пока нет</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <a class="btn btn-ghost btn-sm admin-card-action" href="/admin/orders">Все заказы</a>
+</section>
+{% endblock %}

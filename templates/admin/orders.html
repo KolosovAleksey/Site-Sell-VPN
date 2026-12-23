@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="admin-head">
+  <h1>Заказы</h1>
+  <span class="admin-muted">Показано: {{ orders.len() }}</span>
+</div>
+
+<div class="tabs">
+  {% for tab in tabs %}
+  <a class="tab{% if tab.active %} is-active{% endif %}" href="/admin/orders{% if tab.slug != "" %}?status={{ tab.slug }}{% endif %}">{{ tab.label }}</a>
+  {% endfor %}
+</div>
+
+<section class="card">
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Ключ</th><th>Клиент</th><th>Тариф</th><th>Сумма</th><th>Статус</th><th>Создан</th><th>Действие</th></tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td><code>{{ order.key }}</code></td>
+          <td>{{ order.customer_name }}<small>{{ order.email }}{% if let Some(telegram) = order.telegram %} · {{ telegram }}{% endif %}</small></td>
+          <td>{{ order.tariff_name }}</td>
+          <td>{{ order.total_rub|money }}{% if order.discount_rub > 0 %}<small>скидка {{ order.discount_rub|money }}</small>{% endif %}</td>
+          <td><span class="status status--{{ order.status.as_str() }}">{{ order.status.label() }}</span></td>
+          <td class="nowrap">{{ order.created_at|datetime }}</td>
+          <td>
+            <form class="status-form" method="post" action="/admin/orders/{{ order.id }}/status">
+              <select name="status" aria-label="Статус заказа {{ order.key }}">
+                {% for tab in tabs %}{% if tab.slug != "" %}<option value="{{ tab.slug }}"{% if tab.slug == order.status.as_str() %} selected{% endif %}>{{ tab.label }}</option>{% endif %}{% endfor %}
+              </select>
+              <button class="btn btn-ghost btn-sm" type="submit">Сохранить</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td class="table-empty" colspan="7">Заказов с таким статусом нет</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

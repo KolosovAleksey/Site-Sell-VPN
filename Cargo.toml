@@ -1,0 +1,52 @@
+[package]
+name = "luch"
+version = "0.1.0"
+edition = "2024"
+description = "ЛУЧ — сайт продажи VPN и белых списков (учебный проект)"
+license = "MIT"
+default-run = "luch"
+publish = false
+
+[dependencies]
+# Веб-фреймворк и асинхронный рантайм
+axum = "0.8.9"
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["fs", "trace", "compression-gzip", "set-header", "limit"] }
+
+# Шаблоны (компилируются в бинарник на этапе сборки)
+askama = "0.16.1"
+
+# База данных: SQLite через rusqlite, асинхронная обёртка tokio-rusqlite
+rusqlite = { version = "0.43", features = ["bundled"] }
+tokio-rusqlite = "0.10.0"
+
+# Сериализация, даты, случайные числа
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+chrono = { version = "0.4.46", features = ["serde"] }
+rand = { version = "0.10.5", features = ["std", "std_rng", "sys_rng"] }
+
+# Подпись cookie администратора (HMAC-SHA256) и QR-коды
+hmac = "0.13.0"
+sha2 = "0.11.3"
+hex = "0.4.3"
+qrcode = { version = "0.15.0", default-features = false, features = ["svg"] }
+
+# Логи, ошибки, конфигурация
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+thiserror = "2.0.21"
+dotenvy = "0.15.7"
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 1

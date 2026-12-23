@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="admin-body">
+  <header class="admin-bar">
+    <div class="container admin-bar__inner">
+      <a class="brand" href="/admin">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="13" cy="19" r="8.5" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M18.6 13.4 26.4 5.6" stroke="#c8ff4d" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="26.6" cy="5.4" r="2.6" fill="#c8ff4d"/>
+        </svg>
+        <span class="brand-name">ЛУЧ</span>
+        <span class="admin-tag">админ</span>
+      </a>
+      <nav class="admin-nav" aria-label="Навигация панели">
+        <a class="{% if page.nav == "dashboard" %}is-active{% endif %}" href="/admin">Сводка</a>
+        <a class="{% if page.nav == "orders" %}is-active{% endif %}" href="/admin/orders">Заказы</a>
+        <a class="{% if page.nav == "whitelist" %}is-active{% endif %}" href="/admin/whitelist">Белый список</a>
+      </nav>
+      <div class="admin-bar__actions">
+        <a class="admin-link" href="/" target="_blank" rel="noopener">На сайт</a>
+        <form method="post" action="/admin/logout"><button class="btn btn-ghost btn-sm" type="submit">Выйти</button></form>
+      </div>
+    </div>
+  </header>
+  <main class="container admin-main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="card error-card">
+      <span class="error-code">{{ status }}</span>
+      <h1 class="error-title">{{ title }}</h1>
+      <p class="error-message">{{ message }}</p>
+      <div class="error-actions">
+        <a class="btn btn-primary" href="/">На главную</a>
+        <a class="btn btn-ghost" href="/tariffs">К тарифам</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

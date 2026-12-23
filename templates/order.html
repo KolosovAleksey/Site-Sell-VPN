@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="card order-card">
+      <span class="status status--{{ order.status.as_str() }}">{{ order.status.label() }}</span>
+      <h1 class="order-title">
+        {% if order.status.as_str() == "active" %}Заказ оплачен
+        {% elif order.status.as_str() == "cancelled" %}Заказ отменён
+        {% else %}Заказ создан{% endif %}
+      </h1>
+      <p class="order-lead">
+        {% if order.status.as_str() == "active" %}Подписка активна. Ключ подключения и выгрузки — в личном кабинете.
+        {% elif order.status.as_str() == "cancelled" %}Заказ отменён. Если это ошибка — напишите в поддержку.
+        {% else %}Остался последний шаг — оплата. После неё подписка активируется автоматически.{% endif %}
+      </p>
+
+      <div class="key-box" data-copy-box>
+        <span class="key-box__label">Ключ доступа к кабинету</span>
+        <div class="key-box__row">
+          <code data-copy-source>{{ order.key }}</code>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy>Скопировать</button>
+        </div>
+        <p class="key-box__hint">Сохраните его: по этому ключу открывается личный кабинет.</p>
+      </div>
+
+      <dl class="summary-rows">
+        <div>
+          <dt>Тариф</dt>
+          <dd>{{ order.tariff_name }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{{ order.email }}</dd>
+        </div>
+        {% if let Some(telegram) = order.telegram %}
+        <div>
+          <dt>Telegram</dt>
+          <dd>{{ telegram }}</dd>
+        </div>
+        {% endif %}
+        {% if order.discount_rub > 0 %}
+        <div>
+          <dt>Скидка</dt>
+          <dd class="summary-discount">−{{ order.discount_rub|money }}</dd>
+        </div>
+        {% endif %}
+        <div class="summary-total">
+          <dt>К оплате</dt>
+          <dd>{{ order.total_rub|money }}</dd>
+        </div>
+        <div>
+          <dt>Создан</dt>
+          <dd>{{ order.created_at|datetime }}</dd>
+        </div>
+        {% if let Some(expires) = order.expires_at %}
+        <div>
+          <dt>Действует до</dt>
+          <dd>{{ expires|datetime }}</dd>
+        </div>
+        {% endif %}
+      </dl>
+
+      {% if order.status.as_str() == "pending" %}
+        {% if demo %}
+        <form method="post" action="/order/{{ order.key }}/pay">
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Оплатить {{ order.total_rub|money }} (демо)</button>
+        </form>
+        <p class="order-note">Демо-режим: деньги не списываются. Нажатие сразу активирует подписку.</p>
+        {% else %}
+        <p class="order-note">Оплата временно недоступна. Напишите в поддержку — поможем завершить заказ.</p>
+        {% endif %}
+      {% else %}
+        <a class="btn btn-primary btn-lg btn-block" href="/cabinet/{{ order.key }}">Открыть личный кабинет</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+<article class="tariff{% if tariff.badge.is_some() %} tariff--featured{% endif %}">
+  {% if let Some(badge) = tariff.badge %}<span class="tariff__badge">{{ badge }}</span>{% endif %}
+  <span class="tariff__category">{{ tariff.category.label() }}</span>
+  <h3 class="tariff__name">{{ tariff.name }}</h3>
+  <p class="tariff__desc">{{ tariff.description }}</p>
+  <div class="tariff__price">
+    <span class="tariff__amount">{{ tariff.price_rub|money }}</span>
+    {% if let Some(old) = tariff.old_price_rub %}<span class="tariff__old">{{ old|money }}</span>{% endif %}
+  </div>
+  <p class="tariff__period">за {{ tariff.months }} {{ tariff.months|months }}{% if tariff.devices > 0 %} · {{ tariff.devices }} {{ tariff.devices|devices }}{% else %} · для роутера{% endif %}</p>
+  <ul class="tariff__features">
+    {% for feature in tariff.features %}<li>{{ feature }}</li>{% endfor %}
+  </ul>
+  <a class="btn {% if tariff.badge.is_some() %}btn-primary{% else %}btn-ghost{% endif %} tariff__cta" href="/checkout/{{ tariff.slug }}">Выбрать</a>
+</article>

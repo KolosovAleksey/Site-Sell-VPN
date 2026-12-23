@@ -1,0 +1,57 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="admin-head">
+  <h1>Белый список</h1>
+  <span class="admin-muted">Доменов: {{ entries.len() }}</span>
+</div>
+
+{% if let Some(message) = notice %}<p class="notice">{{ message }}</p>{% endif %}
+{% if let Some(message) = error %}<p class="field-error">{{ message }}</p>{% endif %}
+
+<section class="card">
+  <h2 class="admin-title">Добавить домен</h2>
+  <form class="entry-form" method="post" action="/admin/whitelist" novalidate>
+    <div class="field">
+      <label for="domain">Домен</label>
+      <input id="domain" name="domain" type="text" value="{{ domain }}" placeholder="example.com" maxlength="253" required>
+    </div>
+    <div class="field">
+      <label for="category">Категория</label>
+      <input id="category" name="category" type="text" value="{{ category }}" placeholder="Сервисы" maxlength="40" required>
+    </div>
+    <div class="field">
+      <label for="comment">Комментарий</label>
+      <input id="comment" name="comment" type="text" value="{{ comment }}" placeholder="необязательно" maxlength="80">
+    </div>
+    <button class="btn btn-primary" type="submit">Добавить</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2 class="admin-title">Домены в списке</h2>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>Домен</th><th>Категория</th><th>Комментарий</th><th>Обновлён</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+        <tr>
+          <td><code>{{ entry.domain }}</code></td>
+          <td>{{ entry.category }}</td>
+          <td>{% if let Some(comment) = entry.comment %}{{ comment }}{% endif %}</td>
+          <td>{{ entry.updated_at|datetime }}</td>
+          <td>
+            <form method="post" action="/admin/whitelist/{{ entry.id }}/delete">
+              <button class="btn btn-ghost btn-sm" type="submit">Удалить</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td class="table-empty" colspan="5">Список пуст</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

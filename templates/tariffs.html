@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="eyebrow">Тарифы</p>
+    <h1 class="page-title">Без звёздочек и мелкого шрифта</h1>
+    <p class="page-lead">Цена окончательная: никаких доплат за локации и устройства. Промокод можно ввести при оформлении заказа.</p>
+    <div class="tabs">
+      {% for tab in tabs %}
+      <a class="tab{% if tab.active %} is-active{% endif %}" href="/tariffs{% if tab.slug != "" %}?cat={{ tab.slug }}{% endif %}">{{ tab.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container">
+    {% if tariffs.is_empty() %}
+    <div class="card empty-card">
+      <h2>В этой категории пока нет тарифов</h2>
+      <p>Посмотрите другие категории или загляните позже.</p>
+      <a class="btn btn-ghost" href="/tariffs">Показать все</a>
+    </div>
+    {% else %}
+    <div class="tariffs-grid">
+      {% for tariff in tariffs %}{% include "partials/tariff_card.html" %}{% endfor %}
+    </div>
+    {% endif %}
+    <p class="note">Промокоды для своих: <code>LUCH20</code> — скидка 20%, <code>START100</code> — минус 100 ₽, <code>EDUCATION</code> — скидка 50% для студентов.</p>
+  </div>
+</section>
+{% endblock %}

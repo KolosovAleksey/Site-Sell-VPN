@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <a class="back-link" href="/tariffs">← К тарифам</a>
+    <h1 class="page-title">Оформление заказа</h1>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container checkout-grid">
+    <form class="card checkout-form" method="post" action="/checkout/{{ tariff.slug }}" novalidate data-checkout data-price="{{ tariff.price_rub }}">
+      <h2 class="checkout-form__title">Данные для доступа</h2>
+      <p class="checkout-form__hint">Ключ и инструкция появятся в личном кабинете сразу после оплаты.</p>
+
+      <div class="field{% if errors.name.is_some() %} has-error{% endif %}">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" value="{{ form.name }}" placeholder="Анна" maxlength="64" autocomplete="name" required>
+        {% if let Some(message) = errors.name %}<p class="field-error">{{ message }}</p>{% endif %}
+      </div>
+
+      <div class="field{% if errors.email.is_some() %} has-error{% endif %}">
+        <label for="email">Электронная почта</label>
+        <input id="email" name="email" type="email" value="{{ form.email }}" placeholder="anna@example.ru" maxlength="254" autocomplete="email" required>
+        {% if let Some(message) = errors.email %}<p class="field-error">{{ message }}</p>{% endif %}
+      </div>
+
+      <div class="field{% if errors.telegram.is_some() %} has-error{% endif %}">
+        <label for="telegram">Telegram <span class="field-optional">необязательно</span></label>
+        <input id="telegram" name="telegram" type="text" value="{{ form.telegram }}" placeholder="@username" maxlength="64" autocomplete="off">
+        {% if let Some(message) = errors.telegram %}<p class="field-error">{{ message }}</p>{% endif %}
+      </div>
+
+      <fieldset class="field">
+        <legend>Способ оплаты</legend>
+        <div class="pay-methods">
+          {% for method in payment_methods %}
+          <label class="pay-method">
+            <input type="radio" name="payment_method" value="{{ method.id }}"{% if form.payment_method == method.id %} checked{% endif %}>
+            <span class="pay-method__body">
+              <span class="pay-method__title">{{ method.title }}</span>
+              <span class="pay-method__hint">{{ method.hint }}</span>
+            </span>
+          </label>
+          {% endfor %}
+        </div>
+        {% if let Some(message) = errors.payment %}<p class="field-error">{{ message }}</p>{% endif %}
+      </fieldset>
+
+      <div class="field{% if errors.promo.is_some() %} has-error{% endif %}">
+        <label for="promo_code">Промокод <span class="field-optional">необязательно</span></label>
+        <div class="promo-row">
+          <input id="promo_code" name="promo_code" type="text" value="{{ form.promo_code }}" placeholder="LUCH20" maxlength="24" autocomplete="off" data-promo-input>
+          <button class="btn btn-ghost" type="button" data-promo-check>Применить</button>
+        </div>
+        <p class="field-hint" data-promo-status>Проверьте промокод, чтобы сразу увидеть скидку.</p>
+        {% if let Some(message) = errors.promo %}<p class="field-error">{{ message }}</p>{% endif %}
+      </div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="agree" value="on"{% if form.agree %} checked{% endif %}>
+        <span>Принимаю <a href="/legal/terms">пользовательское соглашение</a> и <a href="/legal/privacy">политику конфиденциальности</a></span>
+      </label>
+      {% if let Some(message) = errors.agree %}<p class="field-error">{{ message }}</p>{% endif %}
+
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Перейти к оплате</button>
+    </form>
+
+    <aside class="card checkout-summary">
+      <span class="tariff__category">{{ tariff.category.label() }}</span>
+      <h2 class="checkout-summary__name">{{ tariff.name }}</h2>
+      <p class="tariff__period">за {{ tariff.months }} {{ tariff.months|months }}{% if tariff.devices > 0 %} · {{ tariff.devices }} {{ tariff.devices|devices }}{% else %} · для роутера{% endif %}</p>
+      <ul class="tariff__features">
+        {% for feature in tariff.features %}<li>{{ feature }}</li>{% endfor %}
+      </ul>
+      <dl class="summary-rows">
+        <div>
+          <dt>Стоимость</dt>
+          <dd>{{ tariff.price_rub|money }}</dd>
+        </div>
+        <div data-discount-row hidden>
+          <dt>Скидка</dt>
+          <dd class="summary-discount" data-discount>−0 ₽</dd>
+        </div>
+        <div class="summary-total">
+          <dt>К оплате</dt>
+          <dd data-total>{{ tariff.price_rub|money }}</dd>
+        </div>
+      </dl>
+      <p class="checkout-summary__note">Оплата защищена. Возврат в течение 7 дней, если сервис не подошёл.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

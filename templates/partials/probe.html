@@ -1,0 +1,24 @@
+<div class="probe" data-probe data-probe-url="/api/v1/probe">
+  <div class="probe-head">
+    <div>
+      <h3 class="probe-title">Проверьте, что доступно у вас</h3>
+      <p class="probe-sub">Браузер обратится к сервисам напрямую, а сервер ЛУЧ — через свой шлюз. Сравните два столбца.</p>
+    </div>
+    <button class="btn btn-primary" type="button" data-probe-run>Запустить проверку</button>
+  </div>
+  <div class="probe-table">
+    <div class="probe-row probe-row--head">
+      <span>Сервис</span>
+      <span>Напрямую</span>
+      <span>Через шлюз ЛУЧ</span>
+    </div>
+    {% for target in probe_targets %}
+    <div class="probe-row" data-host="{{ target.host }}" data-url="{{ target.url }}">
+      <span class="probe-name">{{ target.name }}<small>{{ target.host }}</small></span>
+      <span class="probe-cell probe-cell--direct"><span class="probe-state">—</span></span>
+      <span class="probe-cell probe-cell--gateway"><span class="probe-state">—</span></span>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="probe-summary" data-probe-summary>Проверка запускается только по вашему нажатию — без неё браузер никуда не обращается.</p>
+</div>

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head page-head--compact">
+  <div class="container">
+    <p class="eyebrow">Личный кабинет</p>
+    <h1 class="page-title">Привет, {{ order.customer_name }}</h1>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="container cabinet-grid">
+    <div class="card cabinet-main">
+      <div class="cabinet-main__head">
+        <span class="status status--{{ order.status.as_str() }}">{{ order.status.label() }}</span>
+        <span class="cabinet-tariff">{{ order.tariff_name }}</span>
+      </div>
+
+      {% if order.status.as_str() == "active" %}
+        {% if expired %}
+        <p class="cabinet-warning">Срок подписки истёк. Продлите тариф, чтобы вернуть доступ.</p>
+        {% else %}
+        <div class="progress" role="progressbar" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100" aria-label="Использовано {{ progress }}% срока"><span style="width: {{ progress }}%"></span></div>
+        <p class="progress-caption">Осталось {{ days_left }} {{ days_left|days }}{% if let Some(expires) = order.expires_at %} · до {{ expires|datetime }}{% endif %}</p>
+        {% endif %}
+      {% elif order.status.as_str() == "pending" %}
+        <p class="cabinet-warning">Заказ ещё не оплачен. <a href="/order/{{ order.key }}">Перейти к оплате</a>.</p>
+      {% else %}
+        <p class="cabinet-warning">Заказ отменён. Подписка не активна.</p>
+      {% endif %}
+
+      <dl class="summary-rows">
+        <div>
+          <dt>Тариф</dt>
+          <dd>{{ order.tariff_name }} · {{ order.months }} {{ order.months|months }}</dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>{{ order.email }}</dd>
+        </div>
+        {% if let Some(telegram) = order.telegram %}
+        <div>
+          <dt>Telegram</dt>
+          <dd>{{ telegram }}</dd>
+        </div>
+        {% endif %}
+        <div>
+          <dt>Оплачено</dt>
+          <dd>{{ order.total_rub|money }}</dd>
+        </div>
+        <div>
+          <dt>Оформлен</dt>
+          <dd>{{ order.created_at|datetime }}</dd>
+        </div>
+      </dl>
+
+      <div class="key-box" data-copy-box>
+        <span class="key-box__label">Ключ доступа к кабинету</span>
+        <div class="key-box__row">
+          <code data-copy-source>{{ order.key }}</code>
+          <button class="btn btn-ghost btn-sm" type="button" data-copy>Скопировать</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card cabinet-side">
+      <h2 class="cabinet-title">Подключение</h2>
+      <p class="cabinet-text">Отсканируйте код камерой телефона или скопируйте ссылку в приложение.</p>
+      {% if let Some(qr) = qr_svg %}
+      <div class="qr">{{ qr|safe }}</div>
+      {% endif %}
+      <div class="copy-row" data-copy-box>
+        <code data-copy-source>{{ sub_url }}</code>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy>Скопировать</button>
+      </div>
+      {% if demo %}
+      <p class="note">Демо-режим: ссылка ведёт на заглушку, реальные ключи не выдаются.</p>
+      {% endif %}
+    </div>
+
+    {% if has_whitelist %}
+    <div class="card cabinet-downloads">
+      <h2 class="cabinet-title">Белый список</h2>
+      <p class="cabinet-text">Свежая выгрузка во всех форматах. Скачивайте файл и загружайте на роутер.</p>
+      <div class="download-grid">
+        {% for format in formats %}
+        <a class="download" href="/cabinet/{{ order.key }}/download/{{ format.slug }}">
+          <span class="download__label">{{ format.label }}</span>
+          <span class="download__file">{{ format.filename }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

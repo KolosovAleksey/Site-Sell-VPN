@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <div class="card auth-card">
+      <h1 class="auth-card__title">Личный кабинет</h1>
+      <p class="auth-card__lead">Введите ключ, который вы получили при оформлении заказа.</p>
+      <form method="post" action="/cabinet" novalidate>
+        <div class="field{% if error.is_some() %} has-error{% endif %}">
+          <label for="key">Ключ доступа</label>
+          <input id="key" name="key" type="text" value="{{ key }}" placeholder="LUCH-XXXX-XXXX" maxlength="24" autocomplete="off" spellcheck="false" required data-uppercase>
+          {% if let Some(message) = error %}<p class="field-error">{{ message }}</p>{% endif %}
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Войти</button>
+      </form>
+      <p class="auth-card__hint">Нет ключа? <a href="/tariffs">Выберите тариф</a>.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
